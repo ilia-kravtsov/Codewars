@@ -1,0 +1,29 @@
+function show(digits, size) {
+  const bar = "-".repeat(size);
+  const gap = " ".repeat(size);
+​
+  function horizontal(digit, activeDigits) {
+    return " " + (activeDigits.includes(digit) ? bar : gap) + " ";
+  }
+​
+  function vertical(digit, leftDigits, rightDigits) {
+    const left = leftDigits.includes(digit) ? "|" : " ";
+    const right = rightDigits.includes(digit) ? "|" : " ";
+    return left + gap + right;
+  }
+​
+  const chars = [...digits];
+  const top = chars.map(d => horizontal(d, "02356789")).join("");
+  const upper = chars.map(d => vertical(d, "045689", "01234789")).join("");
+  const middle = chars.map(d => horizontal(d, "2345689")).join("");
+  const lower = chars.map(d => vertical(d, "0268", "013456789")).join("");
+  const bottom = chars.map(d => horizontal(d, "0235689")).join("");
+​
+  return [
+    top,
+    ...Array(size).fill(upper),
+    middle,
+    ...Array(size).fill(lower),
+    bottom
+  ].map(row => row.trimEnd()).join("\n");
+}
