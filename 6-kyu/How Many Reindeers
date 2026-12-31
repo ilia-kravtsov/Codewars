@@ -1,0 +1,9 @@
+function reindeers(presents) {
+  if (presents > 180) {
+    throw new Error("Too many presents for Santa's reindeers!");
+  }
+  
+  const extraReindeers = Math.ceil(presents / 30);
+  
+  return 2 + extraReindeers;
+}
